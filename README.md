@@ -20,6 +20,5 @@
 * CommonPage - общий настроечный класс для страниц ConstructorPage, MainPage, PersonalAccountPage, RegistrationPage, SignInPage
 * Urls - адреса API и сервиса
 * Пакет actions - вспомогательные методы
-* Пакет apiMethods - вспомогательные методы для работы с API
 * RequestApi - API запросов
 * Пакет user - создание объекта пользователя
