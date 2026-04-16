@@ -4,8 +4,13 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class ConstructorPage extends CommonPage {
+    private static final int SCROLL_DURATION_SECONDS = 5;
 
     private final By bunsButton = By.xpath(".//span[text() = 'Булки']");
 
@@ -56,8 +61,17 @@ public class ConstructorPage extends CommonPage {
     }
 
     public boolean isCategoryOnTop(By category) {
-        Point conatainerPoint = getVisibleElement(categoryContainer).getLocation();
-        Point categoryPoint = getVisibleElement(categoryContainer).getLocation();
-        return Math.abs(conatainerPoint.y - categoryPoint.y) < 1;
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(SCROLL_DURATION_SECONDS));
+
+        try {
+            wait.until((ignored) -> {
+                Point conatainerPoint = getVisibleElement(categoryContainer).getLocation();
+                Point categoryPoint = getVisibleElement(category).getLocation();
+                return Math.abs(conatainerPoint.y - categoryPoint.y) < 1;
+            });
+        } catch (Exception ex) {
+            return false;
+        }
+        return true;
     }
 }
